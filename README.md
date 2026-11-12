@@ -23,11 +23,10 @@ It's simple really. It's a password manager using the Cryptography library and t
 |DELETE | Deletes specfied "profile" (Username password combo)|
 |EXIT | Quits the program without saving any not saved profiles|
 
-### Goals
+### Features
 
-- [x] Save passwords in a file (.txt, .json, .sql , etc.)
-- [x] Be able to run this as a binary (.exe)
-- [ ] MacOS support (for .app) has not been finished yet. 
+- [x] Save passwords in a file
+- [ ] ~~Be able to run this as a binary (.exe)~~ (Deprecated following version and above 1.0.2)
 - [x] More security features. [^1]
 - [x] And make the syntax applicable, as it doesn't work nor have an interface
   for it  yet
