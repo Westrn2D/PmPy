@@ -1,22 +1,30 @@
 # PIN sequence
-import getpass , keyring, os
+import getpass , keyring, os , hashlib
+
+# Custom exception classes
+class Key_Missing(Exception):
+    pass
 
 # Variables for keyring
 
 SERVICE = "PmPy"
 USER = getpass.getuser()
 
-try: # Opens PIN setup then deletes the file (very shit fix but okay)
-    import PIN_PMPY_SETUP
-    PIN_PMPY_SETUP.Setup()
-    os.remove("PIN_PMPY_SETUP.py")
-except ModuleNotFoundError: 
-   pass
+if keyring.get_password(SERVICE , USER) is None:
+    try: # Opens PIN setup
+        import PIN_PMPY_SETUP
+        PIN_PMPY_SETUP.Setup()
+    except ModuleNotFoundError: 
+       raise UserWarning("PIN_SETUP doesn't exist!")
 finally:
     TEMP = keyring.get_password(SERVICE, USER) # loads password from keyring
+    with open("PM_S.txt" , "rb") as f:
+        salt__ = f.read()
     
     try:
-        PIN = getpass.getpass(prompt='PIN:' , stream=None)
+        PIN = getpass.getpass(prompt='passphrase:' , stream=None)
+        PIN = PIN.encode()
+        PIN =  hashlib.scrypt(PIN , salt=salt__ , n=2**14, r=8 , p=1 , dklen=32)
         if PIN == TEMP:
             pass
         elif PIN != TEMP:
@@ -24,6 +32,7 @@ finally:
     finally:
         PIN = None
         TEMP = None
+        salt__ = None
 # End of pin sequence
 from cryptography.fernet import Fernet, InvalidToken
 import json , time
@@ -41,7 +50,7 @@ KEY_PATH = "PasswordManager.key"
 CustomPathQ = input("Do you want to input a custom path ( y / n ):")
 CustomPathQ = CustomPathQ.upper()
 if CustomPathQ == "Y":
-    CustomPath = input("Custom path e.g. 'E:\Key\PasswordManager.key'\n>")
+    CustomPath = input("Custom path (Replace the '>' with slashes) e.g. 'E:>Key>PasswordManager.key'\n>")
     if os.path.exists(CustomPath):
         KEY_PATH = CustomPath
     else:
@@ -57,9 +66,12 @@ try:
     with open(KEY_PATH, "rb") as f:
         key = f.read()
 except FileNotFoundError:
-    key = Fernet.generate_key()
-    with open(KEY_PATH, "wb") as f:
-        f.write(key)
+    if os.path.exists("KEY_EXISTENCE.txt"):
+        raise Key_Missing("The key is not available at the provided location.")
+    else:
+        key = Fernet.generate_key()
+        with open(KEY_PATH, "wb") as f:
+            f.write(key)
 
 f = Fernet(key)
 
