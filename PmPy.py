@@ -16,7 +16,7 @@ if keyring.get_password(SERVICE , USER) is None:
         PIN_PMPY_SETUP.Setup()
     except ModuleNotFoundError: 
        raise UserWarning("PIN_SETUP doesn't exist!")
-finally:
+    finally:
     TEMP = keyring.get_password(SERVICE, USER) # loads password from keyring
     with open("PM_S.txt" , "rb") as f:
         salt__ = f.read()
