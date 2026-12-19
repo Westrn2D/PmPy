@@ -17,9 +17,9 @@ if keyring.get_password(SERVICE , USER) is None:
     except ModuleNotFoundError: 
        raise UserWarning("PIN_SETUP doesn't exist!")
     finally:
-    TEMP = keyring.get_password(SERVICE, USER) # loads password from keyring
-    with open("PM_S.txt" , "rb") as f:
-        salt__ = f.read()
+       TEMP = keyring.get_password(SERVICE, USER) # loads password from keyring
+       with open("PM_S.txt" , "rb") as f:
+           salt__ = f.read()
     
     try:
         PIN = getpass.getpass(prompt='passphrase:' , stream=None)
