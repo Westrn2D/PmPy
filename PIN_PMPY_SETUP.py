@@ -1,4 +1,4 @@
-import getpass , keyring , hashlib , os , requests
+import getpass , keyring , hashlib , os
 def Setup():
     SERVICE = "PmPy"
     USER = getpass.getuser()
