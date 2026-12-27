@@ -5,34 +5,50 @@ import getpass , keyring, os , hashlib
 class Key_Missing(Exception):
     pass
 
-# Variables for keyring
-
-SERVICE = "PmPy"
-USER = getpass.getuser()
-
-if keyring.get_password(SERVICE , USER) is None:
-    try: # Opens PIN setup
-        import PIN_PMPY_SETUP
-        PIN_PMPY_SETUP.Setup()
-    except ModuleNotFoundError: 
-       raise UserWarning("PIN_SETUP doesn't exist!")
-    finally:
-       TEMP = keyring.get_password(SERVICE, USER) # loads password from keyring
-       with open("PM_S.txt" , "rb") as f:
-           salt__ = f.read()
-    
+# Password Prompt function
+def PasspharsePrompt(TEMP):
     try:
+        with open("PM_S.txt" , "rb") as f:
+            salt__ = f.read()
         PIN = getpass.getpass(prompt='passphrase:' , stream=None)
-        PIN = PIN.encode()
-        PIN =  hashlib.scrypt(PIN , salt=salt__ , n=2**14, r=8 , p=1 , dklen=32)
+        PIN_byte = PIN.encode()
+        PIN =  hashlib.scrypt(PIN_byte , salt=salt__ , n=2**14, r=8 , p=1 , dklen=32)
+        PIN = str(PIN)
         if PIN == TEMP:
-            pass
+            print("1")
         elif PIN != TEMP:
+            print("5")
             quit()
     finally:
         PIN = None
         TEMP = None
         salt__ = None
+
+
+# Variables for keyring
+
+SERVICE = "PmPy_test"
+USER = getpass.getuser() + "_test"
+
+if keyring.get_password(SERVICE , USER) is None:
+    
+    try: # Opens PIN setup
+        import PIN_PMPY_SETUP_test_source
+        PIN_PMPY_SETUP_test_source.Setup()
+    except ModuleNotFoundError: 
+       print("[WARNING] PIN_SETUP doesn't exist.")
+    finally:
+       LoadPass_TMP = keyring.get_password(SERVICE , USER)  # loads password from keyring
+       
+       
+    PasspharsePrompt(LoadPass_TMP)
+
+
+
+else:
+    LoadPass_TMP = keyring.get_password(SERVICE , USER) # also loads password from keyring 
+    PasspharsePrompt(LoadPass_TMP)
+    
 # End of pin sequence
 from cryptography.fernet import Fernet, InvalidToken
 import json , time
@@ -193,4 +209,5 @@ while Flag:
             print("Did not exit.")
     else:
         print("Not valid command.")
+
 
