@@ -15,9 +15,9 @@ def PasspharsePrompt(TEMP):
         PIN =  hashlib.scrypt(PIN_byte , salt=salt__ , n=2**14, r=8 , p=1 , dklen=32)
         PIN = str(PIN)
         if PIN == TEMP:
-            print("1")
+            # print("1") # DEBUG
         elif PIN != TEMP:
-            print("5")
+            # print("5") # BEBUG
             quit()
     finally:
         PIN = None
