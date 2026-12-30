@@ -16,6 +16,7 @@ def PasspharsePrompt(TEMP):
         PIN = str(PIN)
         if PIN == TEMP:
             # print("1") # DEBUG
+            pass
         elif PIN != TEMP:
             # print("5") # BEBUG
             quit()
