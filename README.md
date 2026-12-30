@@ -4,8 +4,9 @@
 - Can now change and use custom file location for .key file,
 to be able to safely store the key file.
 
-
-
+> [!WARNING]  
+> AFTER RUNNING PMPY IT IS ADVISED TO
+> <u>MOVE THE KEY FILE TO A USB OR OTHER SAFE DIRECTORY</u>
 
 
 
